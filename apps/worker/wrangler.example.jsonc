@@ -51,17 +51,17 @@
   "d1_databases": [
 { "binding": "DB", "database_name": "mytech-wa-broadcast-db", "database_id": "14b2c1df-dc68-4a15-a926-b3db8e07e273" }],
   "r2_buckets": [
-    { "binding": "MEDIA", "bucket_name": "whatsapp-ai-media" }
+    { "binding": "MEDIA", "bucket_name": "mytech-wa-media" }
   ],
   // Anti-ban broadcast dispatch: each recipient is enqueued once with a
   // staggered delaySeconds (see src/broadcast.ts) instead of blasting the
   // whole list at once. Create once with `wrangler queues create wa-broadcast-dispatch`.
   "queues": {
     "producers": [
-      { "queue": "wa-broadcast-dispatch", "binding": "BROADCAST_QUEUE" }
+      { "queue": "mytech-wa-broadcast", "binding": "BROADCAST_QUEUE" }
     ],
     "consumers": [
-      { "queue": "wa-broadcast-dispatch", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 5 }
+      { "queue": "mytech-wa-broadcast", "max_batch_size": 10, "max_batch_timeout": 5, "max_retries": 5 }
     ]
   },
   // Recovery sweep only: scheduled_messages / scheduled campaigns / webhook
